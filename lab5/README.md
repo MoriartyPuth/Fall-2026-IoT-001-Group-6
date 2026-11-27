@@ -19,6 +19,9 @@ RFID card -> RC522 -> ESP32 (UID match) -> buzzer
 
 ## Wiring
 
+<img width="823" height="441" alt="Screenshot 2026-11-27 at 3 37 49 in the afternoon" src="https://github.com/user-attachments/assets/1bb45065-c9da-4215-b84e-89619c9018b6" />
+
+
 | Module | Pins | ESP32 |
 |--------|------|-------|
 | RC522 | 3.3V / RST / GND / MISO / MOSI / SCK / SDA (CS) | 3.3V / D22 / GND / D19 / D23 / D18 / D16 |
@@ -99,10 +102,11 @@ Firestore document sent to `POST https://firestore.googleapis.com/v1/projects/<p
 - Send data to Firestore.
 
 CSV file:
-<!-- [evidence/attendance.csv](evidence/attendance.csv) - copy it from the SD card -->
 
+<img width="1280" height="762" alt="telegram-cloud-photo-size-5-6073278881663227744-y" src="https://github.com/user-attachments/assets/be4621cc-7d17-4634-b520-2ca1b576f25e" />
 
 Firestore:
+
 <img width="1586" height="686" alt="Screenshot 2026-11-27 at 2 28 04 in the afternoon" src="https://github.com/user-attachments/assets/325b4374-54b7-48fa-82d5-50a7ea8db5a9" />
 
 ## Task 5 : Invalid UID → Long Beep
