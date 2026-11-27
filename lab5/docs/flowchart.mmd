@@ -1,0 +1,41 @@
+flowchart TB
+    subgraph BOOT["1 - Boot (once)"]
+        direction LR
+        A([Power on ESP32]) --> B[Buzzer GPIO4 = off]
+        B --> C[Connect WiFi]
+        C --> D{WiFi up?}
+        D -- yes --> E[NTP sync<br/>RTC = UTC]
+        D -- no --> F
+        E --> F[Mount SD card<br/>SoftSPI SCK=14 MOSI=15<br/>MISO=2 CS=13]
+        F --> G{attendance.csv<br/>exists?}
+        G -- no --> G1[Create file<br/>write CSV header]
+        G -- yes --> H
+        G1 --> H[Init RC522<br/>SPI1 SCK=18 MOSI=23 MISO=19<br/>CS=16 RST=22]
+    end
+
+    subgraph SCAN["2 - Read card (loop)"]
+        direction LR
+        I[/Request card REQIDL/] --> J{Card<br/>detected?}
+        J -- no --> I
+        J -- yes --> K[Anticollision<br/>read raw UID bytes]
+        K --> L{UID read<br/>OK?}
+        L -- no --> I
+        L -- yes --> M[UID = bytes joined<br/>as decimal string]
+    end
+
+    subgraph CHECK["3 - Match UID and respond, then wait 1 s and repeat from 2"]
+        direction LR
+        N{UID in STUDENTS<br/>database?}
+        N -- yes --> V1[DateTime = UTC + 7 h<br/>YYYY-MM-DD HH:MM:SS]
+        V1 --> V2[Buzzer 0.3 s]
+        V2 --> V3[Append to /sd/attendance.csv<br/>UID, Name, StudentID,<br/>Major, DateTime]
+        V3 --> V4{WiFi connected<br/>or reconnects?}
+        V4 -- yes --> V5[(HTTP POST to Firestore<br/>collection rfid_logs)]
+        V4 -- no --> V6[Skip Firestore]
+        N -- no --> X1[Print Unknown Card]
+        X1 --> X2[Buzzer 3 s]
+        X2 --> X3[Do not save<br/>or send]
+    end
+
+    BOOT --> SCAN
+    SCAN --> CHECK
