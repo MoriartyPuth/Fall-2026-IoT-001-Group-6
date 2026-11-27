@@ -57,7 +57,7 @@ def main():
     global BOT_TOKEN
     BOT_TOKEN = "TELEGRAM_BOT_TOKEN"
     global CHAT_ID
-    CHAT_ID = -5172339964
+    CHAT_ID = "YOUR_TELEGRAM_GROUP_CHAT_ID"
 
     TEMP_THRESHOLD = 30.0
     SAMPLE_INTERVAL = 5  # seconds
