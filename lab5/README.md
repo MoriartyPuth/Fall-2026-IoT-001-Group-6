@@ -85,38 +85,31 @@ Firestore document sent to `POST https://firestore.googleapis.com/v1/projects/<p
 
 ## Task 1 : Read UID from RFID Card
 - Detect the card and retrieve its unique ID (UID).
-### Evidence
-<!-- serial monitor screenshot showing "Card detected" and "UID: ..." -->
 
 ## Task 2 : Match UID with Student Database
 - Compare the UID with the predefined `STUDENTS` data.
 - Found → valid student. Not found → unknown card.
-### Evidence
-<!-- serial monitor screenshot showing "Welcome <name>" and "Unknown Card" -->
 
 ## Task 3 : Generate Current Datetime
 - Format: `YYYY-MM-DD HH:MM:SS` (NTP time, UTC+7).
-### Evidence
-<!-- serial monitor screenshot showing the datetime -->
 
 ## Task 4 : Valid UID → Buzzer, SD Card and Firestore
 - Buzzer 0.3 s.
 - Save to SD card (CSV): `UID, Name, StudentID, Major, DateTime`.
 - Send data to Firestore.
-### Evidence
+
 CSV file:
 <!-- [evidence/attendance.csv](evidence/attendance.csv) - copy it from the SD card -->
 
 
 Firestore:
-<!-- <img src="evidence/firestore.png" alt="Firestore rfid_logs collection" width="900" /> -->
+<img width="1586" height="686" alt="Screenshot 2026-11-27 at 2 28 04 in the afternoon" src="https://github.com/user-attachments/assets/325b4374-54b7-48fa-82d5-50a7ea8db5a9" />
 
 ## Task 5 : Invalid UID → Long Beep
 - Buzzer 3 s.
 - Display `Unknown Card`.
 - Do not save or send data.
-### Evidence
-<!-- serial monitor screenshot showing "Unknown Card" -->
+
 
 ## Demo Video
 <!-- [Demo video](evidence/demo.mp4) -->
