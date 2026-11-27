@@ -50,12 +50,12 @@ def get_updates():
 def main():
     # ===================== CONFIG =====================
     global WIFI_SSID
-    WIFI_SSID = "Robotic WIFI"
+    WIFI_SSID = "your-wifi"
     global WIFI_PASSWORD
-    WIFI_PASSWORD = "rbtWIFI@2025"
+    WIFI_PASSWORD = "your-wifi-password"
 
     global BOT_TOKEN
-    BOT_TOKEN = "8581995886:AAGQdxkfjMsPULGzmehPmeApgPmqb8N6rgo"
+    BOT_TOKEN = "TELEGRAM_BOT_TOKEN"
     global CHAT_ID
     CHAT_ID = -5172339964
 
