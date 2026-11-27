@@ -8,3 +8,5 @@ Course repository for IoT Lab Assignments (Group 6).
 - [Lab 3: IoT Smart Gate Control with Blynk, IR Sensor, Servo Motor, and TM163](./lab3/README.md)
 - [Lab 4: Multi-Sensor IoT Monitoring with Grafana Dashboard](./lab4/README.md)
 - [Lab 5: Smart RFID System with Cloud & SD Logging](./lab5/README.md)
+
+Special thanks to [Mony Leaphea](@meowmeow-hue) and [Suyee](@whimsy-suyee) 
